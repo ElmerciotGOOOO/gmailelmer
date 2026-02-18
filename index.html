@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gmail Account Connection Tracker - Seguimiento de conexiones de cuentas en tiempo real">
+  <title>Gmail Tracker - Panel de Control</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ════════ LOGIN SCREEN ════════ -->
+  <div id="loginScreen">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="login-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h1>Gmail Tracker</h1>
+          <p>Inicia sesion para continuar</p>
+        </div>
+
+        <div id="loginError" class="login-error">Usuario o contrasena incorrectos</div>
+
+        <form id="loginForm" onsubmit="return false;">
+          <div class="form-group">
+            <label for="username">Usuario</label>
+            <input type="text" id="username" placeholder="Ingresa tu usuario" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="password">Contrasena</label>
+            <input type="password" id="password" placeholder="Ingresa tu contrasena">
+          </div>
+          <button type="submit" class="btn btn-primary" id="loginBtn">Iniciar Sesion</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ DASHBOARD ════════ -->
+  <div id="dashboard">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <div class="navbar-brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <span>Gmail Tracker</span>
+      </div>
+      <div class="navbar-user">
+        <div class="live-clock">
+          <span class="clock-dot"></span>
+          <span id="liveClock">--:--:--</span>
+        </div>
+        <div class="navbar-user-info">
+          <div class="name">elmer</div>
+          <div class="role">Administrador</div>
+        </div>
+        <button class="btn btn-logout" id="logoutBtn">Salir</button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value total" id="statTotal">0</div>
+          <div class="stat-label">Total Cuentas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value ready" id="statReady">0</div>
+          <div class="stat-label">Listas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value pending" id="statPending">0</div>
+          <div class="stat-label">Pendientes</div>
+        </div>
+      </div>
+
+      <!-- Add Account -->
+      <div class="add-section">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          Agregar Cuenta
+        </h2>
+        <div class="add-form" id="addForm">
+          <input type="email" id="inputEmail" placeholder="correo@gmail.com">
+          <input type="date" id="inputDate">
+          <input type="time" id="inputTime" step="1">
+          <button class="btn btn-add" id="addBtn">Agregar</button>
+        </div>
+      </div>
+
+      <!-- Accounts Header -->
+      <div class="accounts-header">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          Cuentas Registradas
+        </h2>
+        <span class="accounts-count" id="accountsCount">0 cuentas</span>
+      </div>
+
+      <!-- Accounts Grid -->
+      <div id="accountsGrid" class="accounts-grid"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state">
+        <div class="empty-state-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <h3>Sin cuentas registradas</h3>
+        <p>Agrega una cuenta de Gmail para comenzar el seguimiento</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ EDIT MODAL ════════ -->
+  <div id="editModal" class="modal-overlay">
+    <div class="modal">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+        Editar Cuenta
+      </h3>
+      <div class="form-group">
+        <label for="editEmail">Correo Gmail</label>
+        <input type="email" id="editEmail" placeholder="correo@gmail.com">
+      </div>
+      <div class="form-group">
+        <label for="editDate">Fecha de Conexion</label>
+        <input type="date" id="editDate">
+      </div>
+      <div class="form-group">
+        <label for="editTime">Hora de Conexion</label>
+        <input type="time" id="editTime" step="1">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-cancel" id="cancelEditBtn">Cancelar</button>
+        <button class="btn btn-save" id="saveEditBtn">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

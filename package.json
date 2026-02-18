@@ -1,0 +1,8 @@
+{
+  "name": "gmail-tracker",
+  "version": "1.0.0",
+  "description": "Gmail Account Connection Tracker",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
